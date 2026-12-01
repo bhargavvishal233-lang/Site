@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { handleAuthNotificationEvent } from "@/lib/email/mailer";
+import { rateLimit } from "@/lib/rate-limit";
 
 // Track notified sessions in memory to prevent duplicate emails
 const notifiedSessions = new Set<string>();
@@ -38,7 +39,12 @@ export async function POST(req: NextRequest) {
     }
 
     const name = user.name || "User";
-    const ip = req.headers.get("x-forwarded-for") || req.headers.get("x-real-ip");
+    const ip = req.headers.get("x-forwarded-for") || req.headers.get("x-real-ip") || "unknown";
+
+    const { success } = rateLimit(`notify_${ip}`, 3, 60000);
+    if (!success) {
+      return NextResponse.json({ error: "Too many requests" }, { status: 429 });
+    }
 
     // Determine whether this session represents a brand new sign-up or returning sign-in
     // If user account was created within the last 2 minutes, treat as sign up

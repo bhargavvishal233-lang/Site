@@ -4,6 +4,19 @@ import { prisma } from "@/lib/prisma";
 import { auth } from "@/auth";
 import { revalidatePath } from "next/cache";
 import { handleTemplateInquiryNotification } from "@/lib/email/mailer";
+import { z } from "zod";
+import { rateLimit } from "@/lib/rate-limit";
+import { headers } from "next/headers";
+
+const inquirySchema = z.object({
+  clientName: z.string().min(1, "Name is required"),
+  clientEmail: z.string().email("Invalid email"),
+  company: z.string().optional(),
+  budgetRange: z.string().optional(),
+  templateId: z.string().optional(),
+  templateName: z.string().optional(),
+  notes: z.string().optional(),
+});
 
 export async function createInquiryAction(data: {
   clientName: string;
@@ -15,6 +28,16 @@ export async function createInquiryAction(data: {
   notes?: string;
 }) {
   try {
+    const validatedData = inquirySchema.parse(data);
+    
+    // Rate limit check
+    const headersList = await headers();
+    const ip = headersList.get("x-forwarded-for") || "unknown";
+    const { success } = rateLimit(`inquiry_${ip}`, 5, 60000);
+    if (!success) {
+      return { success: false, error: "Too many requests. Please try again later." };
+    }
+
     const session = await auth();
     const userId = session?.user?.id;
 
@@ -25,9 +48,9 @@ export async function createInquiryAction(data: {
         update: {},
         create: {
           id: userId,
-          email: data.clientEmail,
-          name: data.clientName,
-          company: data.company || null,
+          email: validatedData.clientEmail,
+          name: validatedData.clientName,
+          company: validatedData.company || null,
         },
       });
     }
@@ -35,13 +58,13 @@ export async function createInquiryAction(data: {
     const inquiry = await prisma.inquiry.create({
       data: {
         userId: userId || null,
-        clientName: data.clientName,
-        clientEmail: data.clientEmail,
-        company: data.company || null,
-        budgetRange: data.budgetRange || "$3k - $5k",
-        templateId: data.templateId || null,
-        templateName: data.templateName || null,
-        notes: data.notes || null,
+        clientName: validatedData.clientName,
+        clientEmail: validatedData.clientEmail,
+        company: validatedData.company || null,
+        budgetRange: validatedData.budgetRange || "$3k - $5k",
+        templateId: validatedData.templateId || null,
+        templateName: validatedData.templateName || null,
+        notes: validatedData.notes || null,
         status: "NEW",
       },
     });
@@ -50,13 +73,13 @@ export async function createInquiryAction(data: {
 
     // Dispatch automated confirmation emails to both client and admin
     await handleTemplateInquiryNotification({
-      clientName: data.clientName,
-      clientEmail: data.clientEmail,
-      templateName: data.templateName || "Custom Template Blueprint",
-      templateId: data.templateId,
-      company: data.company,
-      budgetRange: data.budgetRange,
-      notes: data.notes,
+      clientName: validatedData.clientName,
+      clientEmail: validatedData.clientEmail,
+      templateName: validatedData.templateName || "Custom Template Blueprint",
+      templateId: validatedData.templateId,
+      company: validatedData.company,
+      budgetRange: validatedData.budgetRange,
+      notes: validatedData.notes,
     });
 
     return { success: true, inquiry };

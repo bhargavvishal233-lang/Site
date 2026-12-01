@@ -89,7 +89,7 @@ export function getClientSignUpEmailHtml({ name, email }: ClientEmailProps): str
               <table role="presentation" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 12px;">
                 <tr>
                   <td align="center" style="border-radius: 8px; background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);">
-                    <a href="https://sspectrummagency.vercel.app" target="_blank" style="font-size: 14px; font-weight: 600; color: #ffffff; text-decoration: none; padding: 14px 28px; display: inline-block; border-radius: 8px;">
+                    <a href="https://spectrum.runs-on.dev" target="_blank" style="font-size: 14px; font-weight: 600; color: #ffffff; text-decoration: none; padding: 14px 28px; display: inline-block; border-radius: 8px;">
                       Access Spectrum Portal &rarr;
                     </a>
                   </td>
@@ -495,7 +495,7 @@ export function getTemplateInquiryClientEmailHtml({
               <table role="presentation" border="0" cellspacing="0" cellpadding="0">
                 <tr>
                   <td align="center" style="border-radius: 8px; background: #ef4444;">
-                    <a href="https://sspectrummagency.vercel.app/templates" target="_blank" style="font-size: 13px; font-weight: 600; color: #ffffff; text-decoration: none; padding: 12px 24px; display: inline-block; border-radius: 8px;">
+                    <a href="https://spectrum.runs-on.dev/templates" target="_blank" style="font-size: 13px; font-weight: 600; color: #ffffff; text-decoration: none; padding: 12px 24px; display: inline-block; border-radius: 8px;">
                       Explore More Blueprints &rarr;
                     </a>
                   </td>

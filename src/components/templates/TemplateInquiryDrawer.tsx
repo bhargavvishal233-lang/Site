@@ -2,8 +2,7 @@
 
 import React, { useState } from "react";
 import { Template } from "@/types/template";
-import { Button } from "@/components/ui/Button";
-import { X, Send, CheckCircle2, Loader2, AlertCircle } from "lucide-react";
+import { X, Send, CheckCircle2, Loader2, AlertCircle, Sparkles } from "lucide-react";
 import { createInquiryAction } from "@/app/actions/inquiries";
 
 interface TemplateInquiryDrawerProps {
@@ -48,7 +47,6 @@ export const TemplateInquiryDrawer: React.FC<TemplateInquiryDrawerProps> = ({
 
       if (res.success) {
         setSubmitted(true);
-        // Reset form
         setFormData({
           name: "",
           email: "",
@@ -72,33 +70,36 @@ export const TemplateInquiryDrawer: React.FC<TemplateInquiryDrawerProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-sm flex justify-end animate-in fade-in duration-200">
-      <div className="w-full max-w-lg bg-white h-full shadow-2xl p-6 sm:p-8 flex flex-col justify-between overflow-y-auto animate-in slide-in-from-right duration-300">
-        <div>
+    <div className="fixed inset-0 z-[110] bg-black/60 backdrop-blur-xl flex justify-end animate-in fade-in duration-300">
+      <div className="w-full max-w-md bg-[#0a0a0a] border-l border-white/10 h-full shadow-2xl p-8 flex flex-col justify-between overflow-y-auto animate-in slide-in-from-right duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] relative">
+        <div className="absolute inset-0 bg-gradient-to-b from-white/[0.02] to-transparent pointer-events-none" />
+        
+        <div className="relative z-10">
           {/* Header */}
-          <div className="flex items-center justify-between pb-4 border-b border-black/5">
+          <div className="flex items-center justify-between pb-6 border-b border-white/10">
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-crimson">
-                Template Inquiry
+              <span className="text-[10px] font-bold uppercase tracking-widest text-crimson flex items-center gap-1.5 mb-2">
+                <Sparkles className="w-3 h-3" /> Initiate Project
               </span>
-              <h3 className="text-xl font-bold text-charcoal mt-0.5">Start With This Design</h3>
+              <h3 className="text-2xl font-extrabold text-white tracking-tight">Deploy Design</h3>
             </div>
             <button
               onClick={onClose}
               disabled={isSubmitting}
-              className="p-1 rounded-full hover:bg-canvas transition-colors"
+              className="p-2 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 hover:scale-110 transition-all text-white/70 hover:text-white"
             >
-              <X className="w-5 h-5 text-charcoal-muted" />
+              <X className="w-5 h-5" />
             </button>
           </div>
 
           {/* Selected Template Summary Card */}
-          <div className="mt-6 bg-canvas p-4 rounded-2xl border border-black/5">
-            <span className="text-[10px] font-semibold text-charcoal-muted uppercase">Selected Design:</span>
-            <div className="text-sm font-bold text-charcoal mt-1">{template.title}</div>
-            <div className="flex flex-wrap gap-1 mt-2">
+          <div className="mt-8 bg-white/5 p-5 rounded-2xl border border-white/10 backdrop-blur-md relative overflow-hidden group">
+            <div className="absolute inset-0 bg-gradient-to-r from-crimson/10 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            <span className="text-[10px] font-bold text-white/50 uppercase tracking-widest block mb-2">Target Architecture</span>
+            <div className="text-lg font-bold text-white truncate">{template.title}</div>
+            <div className="flex flex-wrap gap-2 mt-3">
               {template.techStack.map((tech) => (
-                <span key={tech} className="text-[9px] bg-white px-2 py-0.5 rounded text-charcoal font-medium shadow-sm">
+                <span key={tech} className="text-[9px] uppercase tracking-widest bg-white/10 px-2.5 py-1 rounded-full text-white/80 border border-white/5">
                   {tech}
                 </span>
               ))}
@@ -106,112 +107,117 @@ export const TemplateInquiryDrawer: React.FC<TemplateInquiryDrawerProps> = ({
           </div>
 
           {submitted ? (
-            <div className="py-16 text-center animate-in fade-in zoom-in-95 duration-200">
-              <div className="w-14 h-14 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4 border border-emerald-200 shadow-sm">
-                <CheckCircle2 className="w-7 h-7" />
+            <div className="py-20 text-center animate-in fade-in zoom-in-95 duration-500">
+              <div className="w-20 h-20 bg-green-500/10 text-green-400 rounded-full flex items-center justify-center mx-auto mb-6 border border-green-500/20 shadow-[0_0_30px_rgba(34,197,94,0.2)]">
+                <CheckCircle2 className="w-10 h-10" />
               </div>
-              <h4 className="text-xl font-bold text-charcoal">Inquiry Received</h4>
-              <p className="text-xs text-charcoal-muted mt-2 max-w-xs mx-auto leading-relaxed">
-                A confirmation email has been dispatched to your email address and our strategy team. We will be in touch shortly!
+              <h4 className="text-2xl font-bold text-white tracking-tight">Sequence Initiated</h4>
+              <p className="text-sm text-white/60 mt-4 max-w-[280px] mx-auto leading-relaxed font-light">
+                Secure transmission complete. Our architecture team has been notified and will establish contact shortly.
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+            <form onSubmit={handleSubmit} className="mt-8 space-y-5">
               {errorMessage && (
-                <div className="p-3 bg-red-50 border border-red-200 rounded-xl flex items-center gap-2 text-xs text-red-600">
-                  <AlertCircle className="w-4 h-4 shrink-0" />
-                  <span>{errorMessage}</span>
+                <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-xl flex items-start gap-3 text-sm text-red-400">
+                  <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
+                  <span className="leading-relaxed">{errorMessage}</span>
                 </div>
               )}
 
-              <div>
-                <label className="block text-xs font-semibold text-charcoal mb-1">Your Name</label>
-                <input
-                  type="text"
-                  required
-                  disabled={isSubmitting}
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full text-xs text-charcoal bg-white p-3 rounded-xl border border-black/10 focus:outline-none focus:border-crimson transition-colors"
-                  placeholder="e.g. Jane Doe"
-                />
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-[11px] font-bold tracking-widest uppercase text-white/60 mb-2">Commander Name</label>
+                  <input
+                    type="text"
+                    required
+                    disabled={isSubmitting}
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    className="w-full text-sm text-white bg-black/50 p-4 rounded-xl border border-white/10 focus:outline-none focus:border-crimson focus:bg-white/5 transition-all placeholder:text-white/20"
+                    placeholder="Enter your name"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold tracking-widest uppercase text-white/60 mb-2">Comms Channel (Email)</label>
+                  <input
+                    type="email"
+                    required
+                    disabled={isSubmitting}
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    className="w-full text-sm text-white bg-black/50 p-4 rounded-xl border border-white/10 focus:outline-none focus:border-crimson focus:bg-white/5 transition-all placeholder:text-white/20"
+                    placeholder="name@domain.com"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold tracking-widest uppercase text-white/60 mb-2">Organization</label>
+                  <input
+                    type="text"
+                    disabled={isSubmitting}
+                    value={formData.company}
+                    onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                    className="w-full text-sm text-white bg-black/50 p-4 rounded-xl border border-white/10 focus:outline-none focus:border-crimson focus:bg-white/5 transition-all placeholder:text-white/20"
+                    placeholder="Company name"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold tracking-widest uppercase text-white/60 mb-2">Resource Allocation</label>
+                  <div className="relative">
+                    <select
+                      value={formData.budget}
+                      disabled={isSubmitting}
+                      onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
+                      className="w-full text-sm text-white bg-black/50 p-4 rounded-xl border border-white/10 focus:outline-none focus:border-crimson focus:bg-white/5 transition-all appearance-none [&>option]:bg-[#111] [&>option]:text-white"
+                    >
+                      <option>$2,500 - $5,000 (Sprint MVP)</option>
+                      <option>$5,000 - $10,000 (Full Build)</option>
+                      <option>$10,000+ (Enterprise Custom)</option>
+                    </select>
+                    <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-white/40">
+                      ▼
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold tracking-widest uppercase text-white/60 mb-2">Mission Directives</label>
+                  <textarea
+                    rows={4}
+                    disabled={isSubmitting}
+                    value={formData.notes}
+                    onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+                    className="w-full text-sm text-white bg-black/50 p-4 rounded-xl border border-white/10 focus:outline-none focus:border-crimson focus:bg-white/5 transition-all placeholder:text-white/20 resize-none"
+                    placeholder="Specific requirements, timeline, or customizations needed..."
+                  />
+                </div>
               </div>
 
-              <div>
-                <label className="block text-xs font-semibold text-charcoal mb-1">Work Email</label>
-                <input
-                  type="email"
-                  required
-                  disabled={isSubmitting}
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full text-xs text-charcoal bg-white p-3 rounded-xl border border-black/10 focus:outline-none focus:border-crimson transition-colors"
-                  placeholder="jane@company.com"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-charcoal mb-1">Company / Project Name</label>
-                <input
-                  type="text"
-                  disabled={isSubmitting}
-                  value={formData.company}
-                  onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                  className="w-full text-xs text-charcoal bg-white p-3 rounded-xl border border-black/10 focus:outline-none focus:border-crimson transition-colors"
-                  placeholder="Acme Inc."
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-charcoal mb-1">Estimated Budget Range</label>
-                <select
-                  value={formData.budget}
-                  disabled={isSubmitting}
-                  onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                  className="w-full text-xs text-charcoal bg-white p-3 rounded-xl border border-black/10 focus:outline-none focus:border-crimson bg-white transition-colors"
-                >
-                  <option>$2,500 - $5,000 (Sprint MVP)</option>
-                  <option>$5,000 - $10,000 (Full Design & Code)</option>
-                  <option>$10,000+ (Custom Enterprise & CRM)</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-charcoal mb-1">Project Details & Customizations</label>
-                <textarea
-                  rows={3}
-                  disabled={isSubmitting}
-                  value={formData.notes}
-                  onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                  className="w-full text-xs text-charcoal bg-white p-3 rounded-xl border border-black/10 focus:outline-none focus:border-crimson resize-none transition-colors"
-                  placeholder="Tell us any specific features, brand guidelines, or timelines..."
-                />
-              </div>
-
-              <Button
+              <button
                 type="submit"
-                variant="primary"
-                size="lg"
                 disabled={isSubmitting}
-                className="w-full mt-4 gap-2 justify-center"
+                className="w-full mt-6 bg-white text-black hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed transition-all py-4 rounded-xl font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-3 shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(255,255,255,0.3)]"
               >
                 {isSubmitting ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
-                    Sending Inquiry...
+                    Transmitting...
                   </>
                 ) : (
                   <>
-                    Submit Design Inquiry <Send className="w-4 h-4" />
+                    Initialize Sequence <Send className="w-4 h-4" />
                   </>
                 )}
-              </Button>
+              </button>
             </form>
           )}
         </div>
 
-        <div className="pt-4 border-t border-black/5 text-[11px] text-charcoal-muted text-center">
-          Inquiries are automatically logged into your agency CRM pipeline and emailed instantly.
+        <div className="pt-6 mt-8 border-t border-white/10 text-[10px] uppercase tracking-widest text-white/30 text-center relative z-10">
+          Encrypted • Direct Agency Channel
         </div>
       </div>
     </div>

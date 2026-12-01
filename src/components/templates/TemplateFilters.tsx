@@ -20,17 +20,17 @@ export const TemplateFilters: React.FC<TemplateFiltersProps> = ({
   onSearchChange,
 }) => {
   return (
-    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
+    <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
       {/* Category Pills */}
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2 lg:gap-3 p-1.5 bg-white/5 border border-white/10 rounded-full backdrop-blur-xl">
         {categories.map((cat) => (
           <button
             key={cat}
             onClick={() => onSelectCategory(cat)}
-            className={`px-4 py-2 text-xs font-semibold rounded-full transition-all duration-200 ${
+            className={`px-5 py-2.5 text-xs font-bold uppercase tracking-wider rounded-full transition-all duration-300 ease-out ${
               selectedCategory === cat
-                ? "bg-crimson text-white shadow-sm"
-                : "bg-white text-charcoal-muted hover:text-charcoal border border-black/5 hover:bg-canvas"
+                ? "bg-white text-black shadow-[0_0_20px_rgba(255,255,255,0.3)] scale-105"
+                : "text-white/60 hover:text-white hover:bg-white/10"
             }`}
           >
             {cat}
@@ -39,15 +39,18 @@ export const TemplateFilters: React.FC<TemplateFiltersProps> = ({
       </div>
 
       {/* Search Input */}
-      <div className="relative w-full md:w-72">
-        <Search className="w-4 h-4 text-charcoal-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
-        <input
-          type="text"
-          value={searchQuery}
-          onChange={(e) => onSearchChange(e.target.value)}
-          placeholder="Search templates, tech..."
-          className="w-full bg-white border border-black/10 rounded-full pl-10 pr-4 py-2 text-xs text-charcoal placeholder:text-charcoal-muted focus:outline-none focus:border-crimson transition-colors shadow-sm"
-        />
+      <div className="relative w-full md:w-80 group">
+        <div className="absolute inset-0 bg-gradient-to-r from-crimson/30 to-purple-500/30 rounded-full blur-xl opacity-0 group-focus-within:opacity-100 transition-opacity duration-700"></div>
+        <div className="relative">
+          <Search className="w-4 h-4 text-white/50 absolute left-5 top-1/2 -translate-y-1/2 group-focus-within:text-crimson transition-colors" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => onSearchChange(e.target.value)}
+            placeholder="Search aesthetics, features..."
+            className="w-full bg-white/5 border border-white/10 rounded-full pl-12 pr-6 py-3 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-white/30 focus:bg-white/10 transition-all shadow-sm backdrop-blur-xl"
+          />
+        </div>
       </div>
     </div>
   );

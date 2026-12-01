@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { updateInquiryStatusAction } from "@/app/actions/inquiries";
 import { Mail, Building, Tag } from "lucide-react";
+import { ClickToReveal } from "@/components/ui/ClickToReveal";
 
 interface InquiryRecord {
   id: string;
@@ -72,7 +73,9 @@ export const LeadsPipelineTable: React.FC<{ initialLeads: InquiryRecord[] }> = (
                   <div className="font-bold text-sm text-charcoal">{lead.clientName}</div>
                   <div className="flex items-center gap-1.5 text-charcoal-muted text-[11px] mt-0.5">
                     <Mail className="w-3 h-3 text-crimson" />
-                    <span>{lead.clientEmail}</span>
+                    <ClickToReveal>
+                      <span>{lead.clientEmail}</span>
+                    </ClickToReveal>
                   </div>
                   {lead.company && (
                     <div className="flex items-center gap-1.5 text-charcoal-muted text-[11px] mt-0.5">

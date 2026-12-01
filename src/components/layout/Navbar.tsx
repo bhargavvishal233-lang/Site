@@ -19,15 +19,6 @@ const navigationItems: NavItem[] = [
       { title: "Branding & Identity", description: "Distinctive positioning and visual systems", href: "/#why-choose-us" },
     ],
   },
-  {
-    title: "Software Development",
-    href: "#development",
-    children: [
-      { title: "Full-Stack Web Apps", description: "Next.js, Node, and Cloud infrastructure", href: "/services/full-stack-web-apps" },
-      { title: "Mobile Applications", description: "iOS and Android native & hybrid apps", href: "/services/mobile-applications" },
-      { title: "Custom API & CRM Systems", description: "Tailored business automation tooling", href: "/services/custom-api-crm" },
-    ],
-  },
   { title: "Templates", href: "/templates" },
   { title: "About", href: "#about" },
 ];
@@ -73,20 +64,20 @@ export const Navbar: React.FC = () => {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? `${bgGlass} py-3.5` : "bg-transparent py-5"
+        isScrolled ? `${bgGlass} py-4` : "bg-transparent py-5"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between gap-6">
         {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-2 group">
-          <span className={`text-xl font-extrabold tracking-tighter ${textColor} uppercase flex items-center`}>
+        <Link href="/" className="flex items-center gap-2 group shrink-0">
+          <span className={`text-2xl font-extrabold tracking-tighter leading-none ${textColor} uppercase flex items-center`}>
             SPECTRUM
-            <span className="inline-block w-2 h-2 rounded-full bg-crimson ml-1.5 transition-transform group-hover:scale-125" />
+            <span className="inline-block w-2.5 h-2.5 rounded-full bg-crimson ml-1.5 transition-transform group-hover:scale-125" />
           </span>
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-10">
+        <nav className="hidden lg:flex items-center gap-12">
           {navigationItems.map((item) => (
             <div
               key={item.title}
@@ -97,10 +88,10 @@ export const Navbar: React.FC = () => {
               <Link
                 href={item.href.startsWith('#') && pathname !== '/' ? `/${item.href}` : item.href}
                 onClick={(e) => handleNavClick(e, item.href)}
-                className={`text-sm font-medium ${textMuted} hover:text-crimson transition-colors flex items-center gap-1.5 py-1`}
+                className={`text-lg font-semibold ${textMuted} hover:text-crimson transition-colors flex items-center gap-2 px-2 py-1.5 whitespace-nowrap`}
               >
                 {item.title}
-                {item.children && <ChevronDown className="w-3.5 h-3.5 opacity-60" />}
+                {item.children && <ChevronDown className="w-4 h-4 opacity-70" />}
               </Link>
 
               {/* Dropdown Menu */}
@@ -131,21 +122,21 @@ export const Navbar: React.FC = () => {
         </nav>
 
         {/* Header Actions */}
-        <div className="hidden lg:flex items-center gap-4">
+        <div className="hidden lg:flex items-center gap-3 shrink-0">
           {!session ? (
-            <Button variant="outline" size="sm" onClick={() => signIn("google")}>
+            <Button variant="outline" size="md" onClick={() => signIn("google")}>
               Sign In
             </Button>
           ) : (
             <div className="flex items-center gap-3">
               {session.user?.image ? (
-                <img src={session.user.image} alt="User avatar" className="w-8 h-8 rounded-full border border-black/10" />
+                <img src={session.user.image} alt="User avatar" className="w-9 h-9 rounded-full border border-black/10" />
               ) : (
-                <div className="w-8 h-8 rounded-full bg-charcoal text-white flex items-center justify-center text-xs font-semibold">
+                <div className="w-9 h-9 rounded-full bg-charcoal text-white flex items-center justify-center text-sm font-semibold">
                   {session.user?.name?.charAt(0) || "U"}
                 </div>
               )}
-              <Button variant="outline" size="sm" onClick={() => signOut()}>
+              <Button variant="outline" size="md" onClick={() => signOut()}>
                 Sign Out
               </Button>
             </div>
@@ -167,7 +158,7 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-[65px] bg-canvas border-b border-black/10 px-6 py-6 shadow-xl max-h-[calc(100vh-65px)] overflow-y-auto">
+        <div className="lg:hidden absolute inset-x-0 top-full bg-canvas border-b border-black/10 px-6 py-6 shadow-xl max-h-[calc(100vh-5rem)] overflow-y-auto">
           <div className="flex flex-col gap-4">
             {navigationItems.map((item) => (
               <div key={item.title} className="border-b border-black/5 pb-3">
@@ -177,7 +168,7 @@ export const Navbar: React.FC = () => {
                     if (item.href.startsWith('#') || item.href.startsWith('/#')) handleNavClick(e, item.href);
                     else setMobileMenuOpen(false);
                   }}
-                  className="text-base font-semibold text-charcoal flex items-center justify-between"
+                  className="text-lg font-semibold text-charcoal flex items-center justify-between"
                 >
                   {item.title}
                 </Link>
@@ -191,7 +182,7 @@ export const Navbar: React.FC = () => {
                           if (subItem.href.startsWith('#') || subItem.href.startsWith('/#')) handleNavClick(e, subItem.href);
                           else setMobileMenuOpen(false);
                         }}
-                        className="text-sm text-charcoal-muted hover:text-crimson py-1"
+                        className="text-base text-charcoal-muted hover:text-crimson py-1"
                       >
                         {subItem.title}
                       </Link>

@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { updateBookingStatusAction } from "@/app/actions/bookings";
 import { Video, Calendar, Clock, Check, X } from "lucide-react";
+import { ClickToReveal } from "@/components/ui/ClickToReveal";
 
 interface BookingRecord {
   id: string;
@@ -63,7 +64,9 @@ export const BookingsList: React.FC<{ initialBookings: BookingRecord[] }> = ({ i
             </div>
 
             <h3 className="text-base font-bold text-charcoal mt-4">{booking.guestName}</h3>
-            <p className="text-xs text-charcoal-muted">{booking.guestEmail}</p>
+            <ClickToReveal>
+              <p className="text-xs text-charcoal-muted">{booking.guestEmail}</p>
+            </ClickToReveal>
 
             <div className="mt-4 pt-4 border-t border-black/5 space-y-2">
               <div className="flex items-center gap-2 text-xs text-charcoal">

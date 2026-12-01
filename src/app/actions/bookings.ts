@@ -3,6 +3,18 @@
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/auth";
 import { revalidatePath } from "next/cache";
+import { z } from "zod";
+import { rateLimit } from "@/lib/rate-limit";
+import { headers } from "next/headers";
+
+const bookingSchema = z.object({
+  guestName: z.string().min(1, "Name is required"),
+  guestEmail: z.string().email("Invalid email"),
+  guestNotes: z.string().optional(),
+  meetingType: z.string().min(1, "Meeting type is required"),
+  slotDate: z.string().min(1, "Date is required"),
+  slotTime: z.string().min(1, "Time is required"),
+});
 
 export async function createBookingAction(data: {
   guestName: string;
@@ -13,6 +25,16 @@ export async function createBookingAction(data: {
   slotTime: string;
 }) {
   try {
+    const validatedData = bookingSchema.parse(data);
+    
+    // Rate limit check
+    const headersList = await headers();
+    const ip = headersList.get("x-forwarded-for") || "unknown";
+    const { success } = rateLimit(`booking_${ip}`, 5, 60000);
+    if (!success) {
+      return { success: false, error: "Too many requests. Please try again later." };
+    }
+
     const session = await auth();
     const userId = session?.user?.id;
 
@@ -22,8 +44,8 @@ export async function createBookingAction(data: {
         update: {},
         create: {
           id: userId,
-          email: data.guestEmail,
-          name: data.guestName,
+          email: validatedData.guestEmail,
+          name: validatedData.guestName,
         },
       });
     }
@@ -33,12 +55,12 @@ export async function createBookingAction(data: {
     const booking = await prisma.booking.create({
       data: {
         userId: userId || null,
-        guestName: data.guestName,
-        guestEmail: data.guestEmail,
-        guestNotes: data.guestNotes || null,
-        meetingType: data.meetingType,
-        slotDate: data.slotDate,
-        slotTime: data.slotTime,
+        guestName: validatedData.guestName,
+        guestEmail: validatedData.guestEmail,
+        guestNotes: validatedData.guestNotes || null,
+        meetingType: validatedData.meetingType,
+        slotDate: validatedData.slotDate,
+        slotTime: validatedData.slotTime,
         meetLink: `https://meet.google.com/spc-${randomMeetingId}`,
         status: "SCHEDULED",
       },
@@ -47,11 +69,11 @@ export async function createBookingAction(data: {
     // Send emails to customer and admin
     const { handleBookingNotification } = await import("@/lib/email/mailer");
     await handleBookingNotification({
-      guestName: data.guestName,
-      guestEmail: data.guestEmail,
-      meetingType: data.meetingType,
-      slotDate: data.slotDate,
-      slotTime: data.slotTime,
+      guestName: validatedData.guestName,
+      guestEmail: validatedData.guestEmail,
+      meetingType: validatedData.meetingType,
+      slotDate: validatedData.slotDate,
+      slotTime: validatedData.slotTime,
       meetLink: booking.meetLink || "",
     });
 

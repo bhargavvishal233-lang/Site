@@ -170,7 +170,7 @@ export async function handleAuthNotificationEvent({
 
   const clientText =
     type === "SIGN_UP"
-      ? `Welcome to Spectrum, ${name || email}!\n\nYour account with Spectrum has been successfully created. We are excited to partner with you to engineer high-impact digital experiences.\n\nRegistered email: ${email}\n\nExplore blueprints & portals: https://spectrum.agency`
+      ? `Welcome to Spectrum, ${name || email}!\n\nYour account with Spectrum has been successfully created. We are excited to partner with you to engineer high-impact digital experiences.\n\nRegistered email: ${email}\n\nExplore blueprints & portals: https://spectrum.runs-on.dev`
       : `Security Notice: New Sign-In to Spectrum\n\nHello ${name || email},\n\nWe detected a successful sign-in to your Spectrum account for ${email} at ${time}.\n\nIf this was you, no action is needed. If you did not authorize this, please reset your password immediately.`;
 
   // Prepare admin email
