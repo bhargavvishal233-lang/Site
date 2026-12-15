@@ -25,20 +25,21 @@ export async function POST(req: NextRequest) {
     // Evict after 30 minutes
     setTimeout(() => notifiedSessions.delete(sessionId), 30 * 60 * 1000);
 
-    const user = await prisma.user.findUnique({
-      where: { id: userId },
-    });
-
-    if (!user) {
-      return NextResponse.json({ error: "User not found" }, { status: 404 });
+    let user = null;
+    try {
+      user = await prisma.user.findUnique({
+        where: { id: userId },
+      });
+    } catch (dbErr) {
+      console.warn("[Auth Notify API] Database lookup skipped (unreachable):", dbErr);
     }
 
-    const email = user.email;
+    const email = user?.email || session.user?.email;
     if (!email) {
       return NextResponse.json({ error: "User has no email address" }, { status: 400 });
     }
 
-    const name = user.name || "User";
+    const name = user?.name || session.user?.name || "User";
     const ip = req.headers.get("x-forwarded-for") || req.headers.get("x-real-ip") || "unknown";
 
     const { success } = rateLimit(`notify_${ip}`, 3, 60000);
@@ -48,7 +49,9 @@ export async function POST(req: NextRequest) {
 
     // Determine whether this session represents a brand new sign-up or returning sign-in
     // If user account was created within the last 2 minutes, treat as sign up
-    const isNewUser = user.createdAt && Date.now() - user.createdAt.getTime() < 2 * 60 * 1000;
+    const isNewUser = user?.createdAt
+      ? Date.now() - user.createdAt.getTime() < 2 * 60 * 1000
+      : false;
     const type = isNewUser ? "SIGN_UP" : "SIGN_IN";
 
     console.log(`[Auth Notify API] Triggering ${type} email dispatch for: ${email}`);
@@ -67,8 +70,9 @@ export async function POST(req: NextRequest) {
       dispatchedToClient: result.clientSuccess,
       dispatchedToAdmin: result.adminSuccess,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("[Auth Notify API] Error dispatching auth notification:", error);
-    return NextResponse.json({ error: error?.message || "Internal server error" }, { status: 500 });
+    const message = error instanceof Error ? error.message : "Internal server error";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

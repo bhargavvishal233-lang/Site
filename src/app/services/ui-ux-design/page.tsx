@@ -38,7 +38,7 @@ const services = [
   {
     title: "Brand Identity",
     desc: "A complete visual identity built from strategy up — logo suite, type and color systems, and a flexible design language. We deliver a brand that stays recognizable everywhere while giving each touchpoint room to breathe.",
-    price: "$6,000",
+    price: "₹1,00,000",
     num: "01",
     bg: IMG("kpBv8nDwHuDnulhZDyTkA5e3jKY.png"),
     icon: IMG("50VoT25sg8sdvPHCkYWMmg2bsI.png"),
@@ -46,7 +46,7 @@ const services = [
   {
     title: "Visual Design",
     desc: "Design work that turns your brand into real, usable assets — packaging, web layouts, social templates, and marketing collateral. We keep every piece coherent so your brand feels considered at every scale.",
-    price: "$3,500",
+    price: "₹20,000",
     num: "02",
     bg: IMG("dKrf6MyLfXuNHd0WYCeJf3AJYdE.png"),
     icon: IMG("F3Hkc6HIgflzBGzwpmXVz9l988.png"),
@@ -54,7 +54,7 @@ const services = [
   {
     title: "Content & Voice",
     desc: "An editorial voice and content strategy that make your brand sound as intentional as it looks. We define tone guidelines, shape your key messaging, and set up a publishing rhythm your team can sustain.",
-    price: "$2,500",
+    price: "₹15,000",
     num: "03",
     bg: IMG("o0pbgb2IJo19Cm8jajdjFYuXf0.png"),
     icon: IMG("1jl3akZHz3CwamtA8csVvGKrUAs.png"),
@@ -62,7 +62,7 @@ const services = [
   {
     title: "Brand Refresh",
     desc: "A focused evolution for brands that are close but not quite there — sharpening your identity, tightening the system, and modernizing without losing what people already recognize.",
-    price: "$4,000",
+    price: "₹45,000",
     num: "04",
     bg: IMG("TDcaDM5rdt2pNTvsSasyIoBR8.png"),
     icon: IMG("o2QAfZCLQLRnwjBf4kADwhYWmow.png"),

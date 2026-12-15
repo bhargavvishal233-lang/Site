@@ -61,7 +61,7 @@ export async function createInquiryAction(data: {
         clientName: validatedData.clientName,
         clientEmail: validatedData.clientEmail,
         company: validatedData.company || null,
-        budgetRange: validatedData.budgetRange || "$3k - $5k",
+        budgetRange: validatedData.budgetRange || "₹15,000 - ₹20,000",
         templateId: validatedData.templateId || null,
         templateName: validatedData.templateName || null,
         notes: validatedData.notes || null,

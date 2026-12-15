@@ -357,8 +357,8 @@ function PricingSection() {
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-          <PricingCard title="Core Plan" price="$3,299" highlight={false} />
-          <PricingCard title="Pro Plan" price="$5,499" highlight={true} />
+          <PricingCard title="Core Plan" price="₹20,000" highlight={false} />
+          <PricingCard title="Pro Plan" price="₹1,00,000" highlight={true} />
         </div>
       </div>
     </section>

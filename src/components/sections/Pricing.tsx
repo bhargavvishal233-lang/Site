@@ -67,7 +67,7 @@ export const Pricing: React.FC = () => {
                 <h3 className="text-2xl font-medium text-[#111] mb-2">Makro Free</h3>
                 <p className="text-[#666] text-sm h-10 mb-8">Best for startups that want clarity, speed, and automation.</p>
                 <div className="mb-1 flex items-baseline h-[3.5rem]">
-                  <span className="text-[3.5rem] font-medium leading-none text-[#111]">$</span>
+                  <span className="text-[2.25rem] lg:text-[2.5rem] font-medium leading-none text-[#111]">₹</span>
                   <AnimatePresence mode="wait">
                     <motion.span
                       key={isAnnual ? 'annual' : 'monthly'}
@@ -75,12 +75,12 @@ export const Pricing: React.FC = () => {
                       animate={{ y: 0, opacity: 1 }}
                       exit={{ y: -15, opacity: 0 }}
                       transition={{ duration: 0.15, ease: "easeOut" }}
-                      className="text-[3.5rem] font-medium leading-none text-[#111]"
+                      className="text-[2.25rem] lg:text-[2.5rem] font-medium leading-none text-[#111]"
                     >
-                      {isAnnual ? "39" : "49"}
+                      {isAnnual ? "12,000" : "15,000"}
                     </motion.span>
                   </AnimatePresence>
-                  <span className="text-3xl font-medium text-[#111] ml-1">/mo</span>
+                  <span className="text-xl font-medium text-[#111] ml-1">/mo</span>
                 </div>
                 <p className="text-[#888] text-sm mb-8">per workspace</p>
                 
@@ -110,7 +110,7 @@ export const Pricing: React.FC = () => {
                 <h3 className="text-2xl font-medium text-[#111] mb-2">Makro Pro</h3>
                 <p className="text-[#666] text-sm h-10 mb-8">Best for startups that want clarity, speed, and automation.</p>
                 <div className="mb-1 flex items-baseline h-[3.5rem]">
-                  <span className="text-[3.5rem] font-medium leading-none text-[#111]">$</span>
+                  <span className="text-[2.25rem] lg:text-[2.5rem] font-medium leading-none text-[#111]">₹</span>
                   <AnimatePresence mode="wait">
                     <motion.span
                       key={isAnnual ? 'annual' : 'monthly'}
@@ -118,12 +118,12 @@ export const Pricing: React.FC = () => {
                       animate={{ y: 0, opacity: 1 }}
                       exit={{ y: -15, opacity: 0 }}
                       transition={{ duration: 0.15, ease: "easeOut" }}
-                      className="text-[3.5rem] font-medium leading-none text-[#111]"
+                      className="text-[2.25rem] lg:text-[2.5rem] font-medium leading-none text-[#111]"
                     >
-                      {isAnnual ? "69" : "79"}
+                      {isAnnual ? "16,000" : "20,000"}
                     </motion.span>
                   </AnimatePresence>
-                  <span className="text-3xl font-medium text-[#111] ml-1">/mo</span>
+                  <span className="text-xl font-medium text-[#111] ml-1">/mo</span>
                 </div>
                 <p className="text-[#888] text-sm mb-8">per workspace</p>
                 
@@ -156,7 +156,7 @@ export const Pricing: React.FC = () => {
                 <h3 className="text-2xl font-medium text-[#111] mb-2">Makro Premium</h3>
                 <p className="text-[#666] text-sm h-10 mb-8">Best for startups that want clarity, speed, and automation.</p>
                 <div className="mb-1 flex items-baseline h-[3.5rem]">
-                  <span className="text-[3.5rem] font-medium leading-none text-[#111]">$</span>
+                  <span className="text-[2.25rem] lg:text-[2.5rem] font-medium leading-none text-[#111]">₹</span>
                   <AnimatePresence mode="wait">
                     <motion.span
                       key={isAnnual ? 'annual' : 'monthly'}
@@ -164,12 +164,12 @@ export const Pricing: React.FC = () => {
                       animate={{ y: 0, opacity: 1 }}
                       exit={{ y: -15, opacity: 0 }}
                       transition={{ duration: 0.15, ease: "easeOut" }}
-                      className="text-[3.5rem] font-medium leading-none text-[#111]"
+                      className="text-[2.25rem] lg:text-[2.5rem] font-medium leading-none text-[#111]"
                     >
-                      {isAnnual ? "159" : "199"}
+                      {isAnnual ? "80,000" : "1,00,000"}
                     </motion.span>
                   </AnimatePresence>
-                  <span className="text-3xl font-medium text-[#111] ml-1">/mo</span>
+                  <span className="text-xl font-medium text-[#111] ml-1">/mo</span>
                 </div>
                 <p className="text-[#888] text-sm mb-8">per workspace</p>
                 

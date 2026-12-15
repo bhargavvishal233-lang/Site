@@ -19,20 +19,20 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   },
   providers: [
     Google({
-      clientId: process.env.AUTH_GOOGLE_ID,
-      clientSecret: process.env.AUTH_GOOGLE_SECRET,
+      clientId: process.env.AUTH_GOOGLE_ID || process.env.GOOGLE_CLIENT_ID,
+      clientSecret: process.env.AUTH_GOOGLE_SECRET || process.env.GOOGLE_CLIENT_SECRET,
       allowDangerousEmailAccountLinking: true,
     }),
   ],
   pages: {
-    signIn: "/",
+    signIn: "/login",
   },
   callbacks: {
     async session({ session, user }) {
       if (session.user && user) {
         session.user.id = user.id;
-        // @ts-ignore
-        session.user.role = (user as any).role || "CLIENT";
+        (session.user as typeof session.user & { role?: string }).role =
+          (user as typeof user & { role?: string }).role || "CLIENT";
       }
       return session;
     },

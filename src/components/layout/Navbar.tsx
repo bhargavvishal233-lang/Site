@@ -4,8 +4,9 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { ChevronDown, Menu, X, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { BookCallButton } from "@/components/BookCallButton";
 import { NavItem } from "@/types/navigation";
-import { useSession, signIn, signOut } from "next-auth/react";
+import { useSession, signOut } from "next-auth/react";
 
 import { usePathname, useRouter } from "next/navigation";
 
@@ -124,7 +125,7 @@ export const Navbar: React.FC = () => {
         {/* Header Actions */}
         <div className="hidden lg:flex items-center gap-3 shrink-0">
           {!session ? (
-            <Button variant="outline" size="md" onClick={() => signIn("google")}>
+            <Button variant="outline" size="md" onClick={() => router.push("/login")}>
               Sign In
             </Button>
           ) : (
@@ -141,9 +142,12 @@ export const Navbar: React.FC = () => {
               </Button>
             </div>
           )}
-          <Button variant="primary" size="md">
-            Get in Touch
-          </Button>
+          <BookCallButton
+            label="Get in Touch"
+            variant="primary"
+            size="md"
+            theme={isDarkPage ? "dark" : "light"}
+          />
         </div>
 
         {/* Mobile Hamburger Button */}
@@ -192,7 +196,15 @@ export const Navbar: React.FC = () => {
               </div>
             ))}
             {!session ? (
-              <Button variant="outline" size="lg" className="w-full mt-4" onClick={() => signIn("google")}>
+              <Button
+                variant="outline"
+                size="lg"
+                className="w-full mt-4"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  router.push("/login");
+                }}
+              >
                 Sign In
               </Button>
             ) : (
@@ -200,9 +212,14 @@ export const Navbar: React.FC = () => {
                 Sign Out
               </Button>
             )}
-            <Button variant="primary" size="lg" className="w-full mt-2">
-              Get in Touch
-            </Button>
+            <BookCallButton
+              label="Get in Touch"
+              variant="primary"
+              size="lg"
+              className="w-full mt-2"
+              theme={isDarkPage ? "dark" : "light"}
+              onClick={() => window.setTimeout(() => setMobileMenuOpen(false), 0)}
+            />
           </div>
         </div>
       )}

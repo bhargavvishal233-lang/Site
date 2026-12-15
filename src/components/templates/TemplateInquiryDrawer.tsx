@@ -23,7 +23,7 @@ export const TemplateInquiryDrawer: React.FC<TemplateInquiryDrawerProps> = ({
     name: "",
     email: "",
     company: "",
-    budget: "$2,500 - $5,000 (Sprint MVP)",
+    budget: "₹15,000 - ₹20,000 (Sprint MVP)",
     notes: "",
   });
 
@@ -51,7 +51,7 @@ export const TemplateInquiryDrawer: React.FC<TemplateInquiryDrawerProps> = ({
           name: "",
           email: "",
           company: "",
-          budget: "$2,500 - $5,000 (Sprint MVP)",
+          budget: "₹15,000 - ₹20,000 (Sprint MVP)",
           notes: "",
         });
         setTimeout(() => {
@@ -173,9 +173,9 @@ export const TemplateInquiryDrawer: React.FC<TemplateInquiryDrawerProps> = ({
                       onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                       className="w-full text-sm text-white bg-black/50 p-4 rounded-xl border border-white/10 focus:outline-none focus:border-crimson focus:bg-white/5 transition-all appearance-none [&>option]:bg-[#111] [&>option]:text-white"
                     >
-                      <option>$2,500 - $5,000 (Sprint MVP)</option>
-                      <option>$5,000 - $10,000 (Full Build)</option>
-                      <option>$10,000+ (Enterprise Custom)</option>
+                      <option>₹15,000 - ₹20,000 (Sprint MVP)</option>
+                      <option>₹20,000 - ₹50,000 (Full Build)</option>
+                      <option>₹50,000 - ₹1,00,000 (Enterprise Custom)</option>
                     </select>
                     <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-white/40">
                       ▼

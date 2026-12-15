@@ -466,7 +466,7 @@ export function getTemplateInquiryClientEmailHtml({
                     <span style="font-size: 11px; font-weight: 600; text-transform: uppercase; color: #6b7280; letter-spacing: 0.5px;">Estimated Budget</span>
                   </td>
                   <td style="padding: 14px 18px; border-bottom: 1px solid #e5e7eb;">
-                    <span style="font-size: 13px; font-weight: 600; color: #059669;">${budgetRange || "$3k - $5k"}</span>
+                    <span style="font-size: 13px; font-weight: 600; color: #059669;">${budgetRange || "₹15,000 - ₹20,000"}</span>
                   </td>
                 </tr>
                 ${
@@ -627,7 +627,7 @@ export function getTemplateInquiryAdminEmailHtml({
                     <span style="font-size: 12px; font-weight: 600; text-transform: uppercase; color: #71717a; letter-spacing: 0.5px;">Budget Range</span>
                   </td>
                   <td style="padding: 16px 20px; border-bottom: 1px solid #25262c;">
-                    <span style="font-size: 13px; font-weight: 600; color: #10b981;">${budgetRange || "$3k - $5k"}</span>
+                    <span style="font-size: 13px; font-weight: 600; color: #10b981;">${budgetRange || "₹15,000 - ₹20,000"}</span>
                   </td>
                 </tr>
                 <tr>
