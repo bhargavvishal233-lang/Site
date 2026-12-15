@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { ArrowRight, Check, Plus, List } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { motion, AnimatePresence } from "framer-motion";
@@ -85,7 +86,10 @@ export const Pricing: React.FC = () => {
                 <p className="text-[#888] text-sm mb-8">per workspace</p>
                 
                 {/* Light Button */}
-                <button className="relative w-full h-14 rounded-[1.25rem] bg-[#F4F6F8] hover:bg-[#EAECEF] transition-colors overflow-hidden group flex items-center p-1.5 mb-10">
+                <Link
+                  href="/book"
+                  className="relative w-full h-14 rounded-[1.25rem] bg-[#F4F6F8] hover:bg-[#EAECEF] transition-colors overflow-hidden group flex items-center p-1.5 mb-10"
+                >
                   <div className="absolute top-1.5 bottom-1.5 left-1.5 w-11 bg-white rounded-[0.85rem] shadow-sm transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:w-[calc(100%-12px)]" />
                   <div className="relative z-10 w-11 h-11 flex items-center justify-center text-[#888] group-hover:text-[#111] transition-colors duration-500 shrink-0">
                     <ArrowRight className="w-5 h-5 transition-transform duration-500 group-hover:translate-x-1" />
@@ -93,7 +97,7 @@ export const Pricing: React.FC = () => {
                   <span className="relative z-10 flex-1 text-center font-medium text-[#111] -ml-11 transition-transform duration-500 group-hover:translate-x-2">
                     Try free for 14 days
                   </span>
-                </button>
+                </Link>
 
                 <ul className="flex-1 flex flex-col">
                   {['Unified financial dashboard', 'Income & expense tracking', 'Basic cashflow overview', 'Monthly summaries', 'Up to 1 workspace'].map((item, i) => (
@@ -128,7 +132,10 @@ export const Pricing: React.FC = () => {
                 <p className="text-[#888] text-sm mb-8">per workspace</p>
                 
                 {/* Dark Button with Expanding Red Circle Slider */}
-                <button className="relative w-full h-14 rounded-[1.25rem] bg-[#353740] overflow-hidden group flex items-center p-1.5 mb-10">
+                <Link
+                  href="/book"
+                  className="relative w-full h-14 rounded-[1.25rem] bg-[#353740] overflow-hidden group flex items-center p-1.5 mb-10"
+                >
                   <div className="absolute top-1.5 bottom-1.5 left-1.5 w-11 bg-crimson rounded-[0.85rem] transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:w-[calc(100%-12px)]" />
                   <div className="relative z-10 w-11 h-11 flex items-center justify-center text-white transition-colors duration-500 shrink-0">
                     <ArrowRight className="w-5 h-5 transition-transform duration-500 group-hover:translate-x-1" />
@@ -136,7 +143,7 @@ export const Pricing: React.FC = () => {
                   <span className="relative z-10 flex-1 text-center font-medium text-white -ml-11 transition-transform duration-500 group-hover:translate-x-2">
                     Try free for 14 days
                   </span>
-                </button>
+                </Link>
 
                 <ul className="flex-1 flex flex-col">
                   <li className="flex items-center gap-4 py-4 border-t border-gray-100 text-sm font-medium text-[#111]">
@@ -174,7 +181,10 @@ export const Pricing: React.FC = () => {
                 <p className="text-[#888] text-sm mb-8">per workspace</p>
                 
                 {/* Light Button */}
-                <button className="relative w-full h-14 rounded-[1.25rem] bg-[#F4F6F8] hover:bg-[#EAECEF] transition-colors overflow-hidden group flex items-center p-1.5 mb-10">
+                <Link
+                  href="/book"
+                  className="relative w-full h-14 rounded-[1.25rem] bg-[#F4F6F8] hover:bg-[#EAECEF] transition-colors overflow-hidden group flex items-center p-1.5 mb-10"
+                >
                   <div className="absolute top-1.5 bottom-1.5 left-1.5 w-11 bg-white rounded-[0.85rem] shadow-sm transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:w-[calc(100%-12px)]" />
                   <div className="relative z-10 w-11 h-11 flex items-center justify-center text-[#888] group-hover:text-[#111] transition-colors duration-500 shrink-0">
                     <ArrowRight className="w-5 h-5 transition-transform duration-500 group-hover:translate-x-1" />
@@ -182,7 +192,7 @@ export const Pricing: React.FC = () => {
                   <span className="relative z-10 flex-1 text-center font-medium text-[#111] -ml-11 transition-transform duration-500 group-hover:translate-x-2">
                     Try free for 14 days
                   </span>
-                </button>
+                </Link>
 
                 <ul className="flex-1 flex flex-col">
                   <li className="flex items-center gap-4 py-4 border-t border-gray-100 text-sm font-medium text-[#111]">
@@ -212,7 +222,10 @@ export const Pricing: React.FC = () => {
               </div>
               
               {/* Dark Button with Expanding Red Circle Slider */}
-              <button className="relative w-[280px] shrink-0 h-16 rounded-[1.5rem] bg-[#353740] overflow-hidden group flex items-center p-2">
+              <Link
+                href="/book"
+                className="relative w-[280px] shrink-0 h-16 rounded-[1.5rem] bg-[#353740] overflow-hidden group flex items-center p-2"
+              >
                 <div className="absolute top-2 bottom-2 left-2 w-12 bg-crimson rounded-[1rem] transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:w-[calc(100%-16px)]" />
                 <div className="relative z-10 w-12 h-12 flex items-center justify-center text-white transition-colors duration-500 shrink-0">
                   <ArrowRight className="w-5 h-5 transition-transform duration-500 group-hover:translate-x-1" />
@@ -220,7 +233,7 @@ export const Pricing: React.FC = () => {
                 <span className="relative z-10 flex-1 text-center font-medium text-lg text-white -ml-12 transition-transform duration-500 group-hover:translate-x-2">
                   Contact sales
                 </span>
-              </button>
+              </Link>
             </div>
             
           </div>
