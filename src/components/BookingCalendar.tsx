@@ -9,6 +9,7 @@ import {
   CAL_INLINE_NAMESPACE,
   CAL_LINK,
 } from "@/lib/cal";
+import { attachCalBookingSync } from "@/lib/cal-embed-sync";
 
 interface BookingCalendarProps {
   theme?: "light" | "dark";
@@ -53,6 +54,7 @@ export const BookingCalendar: React.FC<BookingCalendarProps> = ({
         cal("on", { action: "__iframeReady", callback: handleReady });
         cal("on", { action: "linkReady", callback: handleReady });
         cal("on", { action: "linkFailed", callback: handleReady });
+        attachCalBookingSync(cal, CAL_INLINE_NAMESPACE);
       } catch {
         if (active) setIsLoading(false);
       }

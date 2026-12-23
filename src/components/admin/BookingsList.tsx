@@ -81,7 +81,7 @@ export const BookingsList: React.FC<{ initialBookings: BookingRecord[] }> = ({ i
                   rel="noreferrer"
                   className="text-crimson font-semibold hover:underline truncate"
                 >
-                  Join Google Meet
+                  Join Meeting
                 </a>
               </div>
             </div>

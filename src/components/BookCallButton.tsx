@@ -8,6 +8,7 @@ import {
   CAL_LINK,
   CAL_MODAL_NAMESPACE,
 } from "@/lib/cal";
+import { attachCalBookingSync } from "@/lib/cal-embed-sync";
 
 interface BookCallButtonProps
   extends Omit<ButtonProps, "children"> {
@@ -44,6 +45,8 @@ export const BookCallButton: React.FC<BookCallButtonProps> = ({
             },
           },
         });
+
+        attachCalBookingSync(cal, CAL_MODAL_NAMESPACE);
       } catch {
         // Ignore initialization failure; button remains rendered cleanly.
       }

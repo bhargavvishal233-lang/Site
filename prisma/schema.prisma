@@ -81,6 +81,7 @@ model Inquiry {
 
 model Booking {
   id          String        @id @default(cuid())
+  calUid      String?       @unique
   userId      String?
   user        User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
   guestName   String
